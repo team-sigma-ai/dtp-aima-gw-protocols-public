@@ -7,10 +7,6 @@ import "dtp-aima-gw-protocols-shared/proto/v3/generative/messages.proto";
 
 // Report generation, workflow runs and chat
 service Generative {
-    // Estimate the credit cost of a report
-    rpc GetReportCreditEstimate (GetReportCreditEstimateRequest) returns (GetReportCreditEstimateResponse);
-    // Schedule the generation of a report from a raw configuration
-    rpc ScheduleReportRaw (ScheduleReportGenerationRequest) returns (common.Empty);
     // Schedule a workflow run
     rpc ScheduleWorkflowRun (ScheduleReportGenerationRequest) returns (common.Empty);
     // Get workflow metadata; deprecated, use v3 Generative.ViewWorkflow
@@ -38,18 +34,6 @@ service Generative {
     rpc Chat (ChatRequest) returns (ChatResponse);
     // Answer a chat conversation, streaming the answer
     rpc ChatStreaming (ChatRequest) returns (stream StreamingChatResponse);
-}
-
-// Request to estimate the credit cost of a report
-message GetReportCreditEstimateRequest {
-    // The report configuration
-    string report_configuration = 1;
-}
-
-// The estimated credit cost of generating the report
-message GetReportCreditEstimateResponse {
-    // The estimated credit cost of generating the report
-    int32 credit_cost = 1;
 }
 
 // Schedule the generation of a report
