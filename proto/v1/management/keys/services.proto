@@ -19,12 +19,28 @@ service KeyManagement {
     rpc IssueToken (IssueTokenRequest) returns (IssueTokenResponse);
     // Verify the signature of the token in the request's auth header
     rpc VerifyToken (common.Empty) returns (VerifyTokenResponse);
+    // Describe the token in the request's auth header
+    rpc DescribeToken (common.Empty) returns (DescribeTokenResponse);
     // Describe a key
     rpc Describe (DescribeRequest) returns (DescribeResponse);
     // Revoke a key
     rpc Revoke (RevokeRequest) returns (RevokeResponse);
     // Revive a revoked key
     rpc Revive (ReviveRequest) returns (ReviveResponse);
+}
+
+// The token in the request's auth header, described
+message DescribeTokenResponse {
+    // The token id
+    string token_id = 1;
+    // The App Key the token was created from
+    string app_key_id = 5;
+    // The account the App Key belongs to
+    string account_id = 10;
+    // When the token was issued, in Unix epoch seconds
+    int64 created = 15;
+    // When the token expires, in Unix epoch seconds
+    int64 expires = 20;
 }
 
 // Request to list the keys that match the given filters
