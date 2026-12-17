@@ -4,6 +4,7 @@ package ai.sigmafinancial.aima.v1.generative.services;
 
 import "dtp-aima-gw-protocols-shared/proto/v1/common.proto";
 import "dtp-aima-gw-protocols-shared/proto/v3/generative/messages.proto";
+import "dtp-aima-gw-protocols-shared/proto/v1/generative/workflow_configuration/messages.proto";
 
 // Report generation, workflow runs and chat
 service Generative {
@@ -196,6 +197,10 @@ message InvokeWorkflowConfigurationResponse {
     string pointer_url = 3;
     // The permanent URL for this invocation's output
     string version_url = 4;
+    // Whether the pointer URL resolves
+    workflow_configuration.LinkState pointer_state = 5;
+    // Whether the version URL resolves
+    workflow_configuration.LinkState version_state = 6;
 }
 
 // Request for the result of a stored configuration run
@@ -214,4 +219,6 @@ message InvokeWorkflowConfigurationResultResponse {
     InvokeWorkflowAsyncResultStatus status = 3;
     // The permanent URL for this invocation's output
     string version_url = 4;
+    // Whether the version URL resolves
+    workflow_configuration.LinkState version_state = 5;
 }
